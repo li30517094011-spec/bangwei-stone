@@ -84,6 +84,39 @@ footer a{color:var(--gold);margin:0 14px;text-decoration:none;font-size:14px;let
 .footgrid b{letter-spacing:2.5px;text-transform:uppercase;font-size:12px;color:var(--gold)}
 .footgrid a{display:block;margin:10px 0}
 @media(max-width:800px){.carousel,.carousel img{height:380px}.inq{grid-template-columns:1fr}.rail{display:none}}
+
+/* haiqianwei-model animation upgrade */
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;z-index:99}
+header{transition:padding .35s,box-shadow .35s}header.shrink{padding-top:10px;padding-bottom:10px;box-shadow:0 8px 30px #38312a14}
+nav a{position:relative;padding-bottom:4px}nav a:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width .35s}nav a:hover:after{width:100%}
+.btn{position:relative;overflow:hidden}.btn:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);transition:left .6s}.btn:hover:after{left:130%}
+.carousel img{transform:scale(1.08);transition:opacity 1.1s ease,transform 6s ease}.carousel img.on{transform:scale(1)}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff88;background:#38312a55;color:#fff;font-size:22px;cursor:pointer;transition:.3s}.car-btn:hover{background:var(--gold)}
+.car-prev{left:16px}.car-next{right:16px}
+.car-bar{position:absolute;left:0;bottom:0;height:3px;background:var(--gold);z-index:3;width:0}
+.reveal{transition:opacity .9s cubic-bezier(.2,.7,.3,1),transform .9s cubic-bezier(.2,.7,.3,1)}
+.reveal.rl{transform:translateX(-44px)}.reveal.rr{transform:translateX(44px)}.reveal.rz{transform:scale(.94)}.reveal.on{transform:none}
+#prodgrid figure,.grid figure{position:relative;transition:transform .45s,box-shadow .45s}
+#prodgrid figure:hover,.grid figure:hover{transform:translateY(-8px);box-shadow:0 24px 44px #38312a1c}
+#prodgrid figure a{position:relative;display:block;overflow:hidden}
+#prodgrid figure a:after{content:"INQUIRY →";position:absolute;left:50%;bottom:22px;transform:translate(-50%,16px);background:var(--gold);color:#fff;padding:10px 26px;font-size:11px;letter-spacing:3px;opacity:0;transition:.4s;white-space:nowrap}
+#prodgrid figure:hover a:after{opacity:1;transform:translate(-50%,0)}
+#prodgrid figure:hover img,.grid figure:hover img{transform:scale(1.08)}
+.numbers>div,.news article{position:relative;transition:transform .4s}.numbers>div:hover,.news article:hover{transform:translateY(-6px)}
+.numbers>div:after,.news article:after{content:"";position:absolute;left:0;bottom:-8px;height:2px;width:0;background:var(--gold);transition:width .5s}
+.numbers>div:hover:after,.news article:hover:after{width:100%}
+.numbers .no{transition:.4s}.numbers>div:hover .no{color:var(--gold);transform:translateX(6px)}
+.adv div{position:relative;overflow:hidden}.adv div:before{content:"";position:absolute;left:0;top:0;width:3px;height:0;background:var(--gold);transition:height .45s}.adv div:hover:before{height:100%}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 26s linear infinite;font-size:13px;letter-spacing:5px;text-transform:uppercase;color:var(--mut)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rail a{transition:.35s}.rail a:hover{padding-right:26px}
+#top{position:fixed;right:26px;bottom:92px;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold2);background:var(--paper);color:var(--gold);cursor:pointer;opacity:0;pointer-events:none;transition:.35s;z-index:9}
+#top.show{opacity:1;pointer-events:auto}#top:hover{background:var(--gold);color:#fff}
+.inq input:focus,.inq textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px #b9975b22}
+details p{animation:fade .45s}@keyframes fade{from{opacity:0;transform:translateY(-6px)}}
+.stats b{display:inline-block}
+@media(prefers-reduced-motion:reduce){.marquee div{animation:none}.carousel img{transition:none;transform:none}}
 </style></head><body>
 <header><div class="logo">BANGWEI <b>STONE</b></div><nav><a href="#products">产品</a><a href="#why">为什么选我们</a><a href="#factory">工厂</a><a href="#gallery">画廊</a><a href="#faq">常见问题</a><a href="#contact">联系</a></nav><div class="lang"><a class="" href=".././">EN</a><a class="" href="../vi/">VI</a><a class="on" href="../zh/">中文</a></div></header>
 <div class="hero"><div class="reveal"><h1>会<em>发光</em>的大理石。<br>来自我们自己的矿山。</h1><p>大板、透光板、餐桌与家居小件——沧州工厂直供，面向经销商与工程批发。真实照片、真实库存、装柜前逐片选板。</p>
@@ -93,7 +126,7 @@ footer a{color:var(--gold);margin:0 14px;text-decoration:none;font-size:14px;let
 <section id="products"><h2 class="reveal">热门<em>产品</em></h2><p class="sub reveal">以下照片均为我厂真实仓库与展厅，仅做调色。点击产品即可 WhatsApp 问 Chase——先告诉我们用途：自用工程，还是分销？</p><div class="chips" id="chips"><button data-f="0" class="on">全部</button><button data-f="1" class="">透光板</button><button data-f="2" class="">大板</button><button data-f="3" class="">桌类</button><button data-f="4" class="">家居</button></div><div class="grid" id="prodgrid"><figure class="reveal" data-cat="1"><a href="https://wa.me/8617800374923?text=%E4%BD%A0%E5%A5%BDChase%EF%BC%8C%E9%80%8F%E5%85%89%E6%9D%BF%E4%BB%B7%E6%A0%BC%EF%BC%9F%E7%94%A8%E9%80%94%EF%BC%9A"><img loading="lazy" src="../images/backlit-blue.jpg" alt="透光板 — 蓝"></a><figcaption><b>透光板 — 蓝</b><span>背景墙、酒店大堂、电视墙。</span></figcaption></figure><figure class="reveal" data-cat="1"><a href="https://wa.me/8617800374923?text=%E4%BD%A0%E5%A5%BDChase%EF%BC%8C%E6%9A%96%E8%89%B2%E9%80%8F%E5%85%89%E6%9D%BF%EF%BC%9F"><img loading="lazy" src="../images/backlit-red.jpg" alt="透光板 — 暖"></a><figcaption><b>透光板 — 暖</b><span>同一块板，暖色调。装柜前成对背光拍照确认。</span></figcaption></figure><figure class="reveal" data-cat="2"><a href="https://wa.me/8617800374923?text=%E4%BD%A0%E5%A5%BDChase%EF%BC%8C%E5%A4%A7%E6%9D%BF%E8%8A%B1%E8%89%B2%E5%92%8C%E5%B0%BA%E5%AF%B8%EF%BC%9F"><img loading="lazy" src="../images/slabs.jpg" alt="大理石大板"></a><figcaption><b>大理石大板</b><span>逐片选板、真实厚度、同批同色。</span></figcaption></figure><figure class="reveal" data-cat="3"><a href="https://wa.me/8617800374923?text=%E4%BD%A0%E5%A5%BDChase%EF%BC%8C%E9%A4%90%E6%A1%8C%E6%89%B9%E5%8F%91%EF%BC%9F"><img loading="lazy" src="../images/dining.jpg" alt="大理石餐桌"></a><figcaption><b>大理石餐桌</b><span>每张桌面纹理独一无二，面向家具商批发。</span></figcaption></figure><figure class="reveal" data-cat="3"><a href="https://wa.me/8617800374923?text=%E4%BD%A0%E5%A5%BDChase%EF%BC%8C%E8%8C%B6%E6%A1%8C%EF%BC%9F"><img loading="lazy" src="../images/tea.jpg" alt="大理石茶桌"></a><figcaption><b>大理石茶桌</b><span>配套石材底座，适合客厅与茶室。</span></figcaption></figure><figure class="reveal" data-cat="4"><a href="https://wa.me/8617800374923?text=%E4%BD%A0%E5%A5%BDChase%EF%BC%8C%E5%AE%B6%E5%B1%85%E5%B0%8F%E4%BB%B6%E7%9B%AE%E5%BD%95%EF%BC%9F"><img loading="lazy" src="../images/decor.jpg" alt="大理石家居小件"></a><figcaption><b>大理石家居小件</b><span>托盘、花瓶、纸巾盒、蛋糕架，适合零售与电商。</span></figcaption></figure></div></section>
 <section id="why"><h2 class="reveal">为什么选<em>邦为</em></h2><p class="sub reveal">我们是工厂，不是贸易商。这决定了付款前我们能向你证明什么。</p><div class="why"><div class="reveal"><b>自有矿山</b><p>矿山→荒料→大板→选板→包装→装柜。一条链，一个责任方。</p></div><div class="reveal"><b>逐片证明</b><p>装柜前发送每片大板照片与尺寸，你选的那片就是你收到的那片。</p></div><div class="reveal"><b>真实厚度</b><p>实测不虚标。可以要求我们视频展示卡尺量你的批次。</p></div><div class="reveal"><b>透光专长</b><p>成对拼纹透光板，亮灯与关灯双拍后再发货。</p></div></div></section>
 <section id="factory"><h2 class="reveal">我们的<em>工厂</em></h2><p class="sub reveal">沧州邦为石材加工有限公司——大板仓、加工车间与餐桌展厅同在一个厂区。</p><div class="wide"><figure class="reveal"><img loading="lazy" src="../images/warehouse1.jpg" alt="大板仓库"><figcaption><b>大板仓库</b><span>成排大板真实库存——不是效果图，不借图。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/showroom.jpg" alt="餐桌展厅"><figcaption><b>餐桌展厅</b><span>餐桌茶桌现货，欢迎批发客户验看。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/warehouse2.jpg" alt="加工车间"><figcaption><b>加工车间</b><span>厂内切割精加工，切割件与楼梯踏步一致性有保障。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/backlit-orange.jpg" alt="真实比例"><figcaption><b>真实比例</b><span>真人站在板旁：真实尺寸，不玩广角把戏。</span></figcaption></figure></div></section>
-<section id="gallery"><h2 class="reveal">来自我们的<em>视频</em></h2><p class="sub reveal">从真实工厂视频截帧并优化——与 Facebook、YouTube 上看到的同一场景。</p><div class="grid"><figure class="reveal"><img loading="lazy" src="../images/shot01.jpg" alt="仓库巡拍"><figcaption><b>仓库巡拍</b><span>大板现货，可逐片选。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/shot02.jpg" alt="选板"><figcaption><b>选板</b><span>装柜前核对纹理。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/shot03.jpg" alt="透光效果"><figcaption><b>透光效果</b><span>光线穿透天然石材。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/shot04.jpg" alt="工厂车间"><figcaption><b>工厂车间</b><span>厂内切割与抛光。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/shot05.jpg" alt="展厅"><figcaption><b>展厅</b><span>餐桌与家居，批发。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/shot06.jpg" alt="石材细节"><figcaption><b>石材细节</b><span>天然纹理特写。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/shot07.jpg" alt="仓库巡拍"><figcaption><b>仓库巡拍</b><span>大板现货，可逐片选。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/shot08.jpg" alt="选板"><figcaption><b>选板</b><span>装柜前核对纹理。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/shot09.jpg" alt="透光效果"><figcaption><b>透光效果</b><span>光线穿透天然石材。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/shot10.jpg" alt="工厂车间"><figcaption><b>工厂车间</b><span>厂内切割与抛光。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/shot11.jpg" alt="展厅"><figcaption><b>展厅</b><span>餐桌与家居，批发。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/shot12.jpg" alt="石材细节"><figcaption><b>石材细节</b><span>天然纹理特写。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/shot13.jpg" alt="仓库巡拍"><figcaption><b>仓库巡拍</b><span>大板现货，可逐片选。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/shot14.jpg" alt="选板"><figcaption><b>选板</b><span>装柜前核对纹理。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/shot15.jpg" alt="透光效果"><figcaption><b>透光效果</b><span>光线穿透天然石材。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/shot16.jpg" alt="工厂车间"><figcaption><b>工厂车间</b><span>厂内切割与抛光。</span></figcaption></figure></div></section>
+<section id="gallery"><h2 class="reveal">精选<em>画廊</em></h2><p class="sub reveal">干净的工厂实拍，配应用场景示意供参考。</p><div class="grid"><figure class="reveal"><img loading="lazy" src="../images/backlit-blue.jpg" alt="透光板"><figcaption><b>透光板</b><span>真实大板开灯效果，蓝色调。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/backlit-orange.jpg" alt="透光板"><figcaption><b>透光板</b><span>真实大板，暖琥珀光。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/warehouse1.jpg" alt="大板仓"><figcaption><b>大板仓</b><span>整板现货，可选板。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/slabs.jpg" alt="大理石大板"><figcaption><b>大理石大板</b><span>逐片看纹理。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/dining.jpg" alt="餐桌"><figcaption><b>餐桌</b><span>展厅实拍。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/tea.jpg" alt="茶桌"><figcaption><b>茶桌</b><span>天然石材，批发。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/decor.jpg" alt="家居小件"><figcaption><b>家居小件</b><span>大理石小件。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/showroom.jpg" alt="展厅"><figcaption><b>展厅</b><span>工厂餐桌与家居。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/scene-hotel.jpg" alt="酒店墙面·场景示意"><figcaption><b>酒店墙面·场景示意</b><span>应用示意图，非工厂实拍。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/scene-dining.jpg" alt="餐厅·场景示意"><figcaption><b>餐厅·场景示意</b><span>应用示意图，非工厂实拍。</span></figcaption></figure><figure class="reveal"><img loading="lazy" src="../images/scene-stairs.jpg" alt="楼梯·场景示意"><figcaption><b>楼梯·场景示意</b><span>应用示意图，非工厂实拍。</span></figcaption></figure></div></section>
 
 <section id="about"><div class="numbers">
 <div class="reveal"><div class="no">01</div><h3>我们是谁？</h3><ol><li>沧州自有矿山大理石工厂，不是贸易商。</li><li>大板、透光板、餐桌茶桌、家居小件一站式。</li><li>真实大板仓，逐片拍照选板。</li><li>Chase负责外贸，WhatsApp直联。</li></ol></div>
@@ -124,4 +157,48 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 e.target.querySelectorAll('[data-count]').forEach(n=>{let t=+n.dataset.count,v=0;let s=setInterval(()=>{n.textContent=++v;if(v>=t)clearInterval(s)},45)})}}),{threshold:.12});
 document.querySelectorAll('.reveal,.stats').forEach(el=>io.observe(el));
 addEventListener('mousemove',e=>{let p=document.getElementById('parallax');if(p)p.style.transform='translate('+((e.clientX/innerWidth-.5)*14)+'px,'+((e.clientY/innerHeight-.5)*10)+'px)'});
+</script>
+<script id="hq-anim">
+(function(){
+var bar=document.createElement('div');bar.id='progress';document.body.appendChild(bar);
+var top=document.createElement('button');top.id='top';top.textContent='↑';top.onclick=function(){scrollTo({top:0,behavior:'smooth'})};document.body.appendChild(top);
+addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+document.querySelector('header').classList.toggle('shrink',h.scrollTop>60);top.classList.toggle('show',h.scrollTop>700)},{passive:true});
+/* marquee after stats */
+var st=document.querySelector('.stats');
+if(st){var m=document.createElement('div');m.className='marquee';var t='Backlit Marble ✦ Full Slabs ✦ Own Quarry ✦ Dining Tables ✦ Tea Tables ✦ Home Decor ✦ Wholesale Vietnam ✦ ';
+m.innerHTML='<div>'+t+t+'</div>';st.after(m)}
+/* staggered directional reveal */
+document.querySelectorAll('section .reveal, .hero .reveal').forEach(function(el,i){
+ if(el.tagName==='FIGURE')el.classList.add(i%2?'rr':'rl');
+ el.style.transitionDelay=((i%4)*0.12)+'s'});
+/* carousel arrows + progress + pause (rebind: head script ran before DOM) */
+var car=document.querySelector('.carousel');
+if(car){var imgs=car.querySelectorAll('img'),dots=car.querySelectorAll('.dots i'),ci=0,timer;
+ var pb=document.createElement('div');pb.className='car-bar';car.appendChild(pb);
+ function show(i){ci=(i+imgs.length)%imgs.length;imgs.forEach(function(e,j){e.classList.toggle('on',j===ci)});
+  dots.forEach(function(e,j){e.classList.toggle('on',j===ci)});
+  pb.style.transition='none';pb.style.width='0';requestAnimationFrame(function(){pb.style.transition='width 3.8s linear';pb.style.width='100%'})}
+ function auto(){clearInterval(timer);timer=setInterval(function(){show(ci+1)},3800)}
+ [['‹','car-prev',-1],['›','car-next',1]].forEach(function(a){var b=document.createElement('button');
+  b.className='car-btn '+a[1];b.textContent=a[0];b.onclick=function(){show(ci+a[2]);auto()};car.appendChild(b)});
+ dots.forEach(function(e,i){e.onclick=function(){show(i);auto()}});
+ car.addEventListener('mouseenter',function(){clearInterval(timer)});
+ car.addEventListener('mouseleave',auto);show(0);auto()}
+/* chips filter rebind with fade */
+document.querySelectorAll('#chips button').forEach(function(b){b.onclick=function(){
+ document.querySelectorAll('#chips button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+ document.querySelectorAll('#prodgrid figure').forEach(function(f){
+  var hide=b.dataset.f!=='0'&&f.dataset.cat!==b.dataset.f;
+  f.style.opacity='0';setTimeout(function(){f.classList.toggle('hide',hide);f.style.opacity='1'},180)})}});
+/* eased counters */
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);
+ var t=+e.target.dataset.count,s=null;function step(ts){if(!s)s=ts;var p=Math.min((ts-s)/1400,1);
+  e.target.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)})},{threshold:.4});
+document.querySelectorAll('[data-count]').forEach(function(n){cio.observe(n)});
+/* scroll parallax on gallery/factory images */
+var pimgs=document.querySelectorAll('#gallery img,#factory img');
+addEventListener('scroll',function(){pimgs.forEach(function(img){var r=img.getBoundingClientRect();
+ if(r.bottom>0&&r.top<innerHeight)img.style.objectPosition='50% '+(50+(r.top+r.height/2-innerHeight/2)/innerHeight*14)+'%'} )},{passive:true});
+})();
 </script></body></html>
